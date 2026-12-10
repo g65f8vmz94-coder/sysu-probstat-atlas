@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "timestamp": "2026-12-10T04:02:14.132Z",
+  "timestamp": "2026-12-10T07:53:21.826Z",
   "pages": 94,
   "chapters": 8,
   "problems": 78,
@@ -9,8 +9,8 @@
   "sourceFormulaOccurrences": 4002,
   "renderedFormulaOccurrences": 4107,
   "distinctFormulaeParsed": 2721,
-  "htmlLinksAndResources": 1847,
-  "cssResources": 60,
+  "htmlLinksAndResources": 1844,
+  "cssResources": 61,
   "searchEntries": 245,
   "pdfPageLinks": 69,
   "errors": [],
@@ -24,19 +24,19 @@
       "failures": 0
     },
     "publishedCopy": {
-      "assertions": 11805,
+      "assertions": 12893,
       "failures": 0
     },
     "renderedMarkup": {
-      "assertions": 11805,
+      "assertions": 12893,
       "failures": 0
     },
     "localLinks": {
-      "assertions": 2152,
+      "assertions": 2149,
       "failures": 0
     },
     "anchors": {
-      "assertions": 314,
+      "assertions": 311,
       "failures": 0
     },
     "pdfPages": {

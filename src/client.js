@@ -2,6 +2,9 @@ import {setupNetwork} from './knowledge.mjs';
 import {mountLab} from './labs.js';
 import {surface} from './figures.mjs';
 import {cases} from './reference.mjs';
+import {isExpanded, setAllExpanded, setupDisclosures} from './disclosure.js';
+import './disclosure.css';
+import './rescue.css';
 import katex from 'katex';
 
 const $ = id=>document.getElementById(id);
@@ -65,11 +68,11 @@ function setupReader(){
  function navigate(){
   const hash=location.hash.slice(1), explicit=hash.match(/^step-([1-3])$/);
   if(explicit){show(Number(explicit[1])-1);$('guide').scrollIntoView();}
-  else if(document.getElementById(hash)?.matches('details')){const el=$(hash);el.open=true;el.scrollIntoView()}
  }
  show(Number(memory.guides[key])||0);navigate();window.addEventListener('hashchange',navigate);
- function update(){const all=blocks.every(el=>el.open);btn.textContent=all?'折叠全部推导':'展开全部推导';btn.setAttribute('aria-expanded',String(all))}
- btn.onclick=()=>{const target=!blocks.every(el=>el.open);blocks.forEach(el=>el.open=target);update()};
+ function update(){const all=blocks.every(isExpanded);btn.textContent=all?'折叠全部推导':'展开全部推导';btn.setAttribute('aria-expanded',String(all))}
+ btn.onclick=()=>{setAllExpanded(blocks,!blocks.every(isExpanded));update()};
+ $('lecture').addEventListener('foldchange',update);
  blocks.forEach(el=>el.addEventListener('toggle',update));update();
 }
 function setupBank(){
@@ -123,7 +126,14 @@ function setupProblem(el){
  }
  $('wrong-toggle').onclick=()=>set(v=>{v.wrong=!v.wrong;if(v.wrong)v.master=false});
  $('master-toggle').onclick=()=>set(v=>{v.master=!v.master;if(v.master)v.wrong=false});
- document.querySelectorAll('[data-reveal]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)set(v=>v[d.dataset.reveal]=true)}));
+ function recordReveal(row) {
+  const field=row.dataset.reveal;
+  if (!rec(id)[field]) set(v=>v[field]=true);
+ }
+ document.querySelectorAll('[data-reveal]').forEach(row=>{
+  row.addEventListener('foldchange',e=>{if(e.detail.expanded)recordReveal(row)});
+  row.addEventListener('toggle',()=>{if(isExpanded(row))recordReveal(row)});
+ });
  if(conf.mode==='self'){
   const field=$('working');field.value=r.draft??r.lastResponse??'';
   field.oninput=()=>set(v=>v.draft=field.value);
@@ -152,7 +162,7 @@ function setupProblem(el){
     attempt(correct,value);$('feedback').textContent=correct?'答案正确。可对照推导，再标记是否掌握。':'答案有误，已加入错题本。可展开第一条提示再试一次。';
   };
  }
- if(location.hash==='#solution')$('solution').open=true;display();
+ display();
 }
 function setupDecision(){
  const form=$('decision-form'),pop=$('pop'),t=$('target'),v=$('variance'),side=$('tail');
@@ -176,3 +186,4 @@ if($('decision-form'))setupDecision();
 
 
 if($('node-info'))setupNetwork();
+setupDisclosures();

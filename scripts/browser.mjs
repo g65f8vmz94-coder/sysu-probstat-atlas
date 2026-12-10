@@ -3,14 +3,14 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
 const base = fileURLToPath(new URL('../', import.meta.url));
 const proofs = path.join(base, 'verification');
 const dist = path.join(base, 'dist');
-const report = { passed: false, timestamp: new Date().toISOString(), states: [], actions: [], screenshots: [], consoleErrors: [], pageErrors: [], requestFailures: [], externalRequests: [], overflows: [] };
+const report = { passed: false, timestamp: new Date().toISOString(), states: [], actions: [], screenshots: [], disclosures: [], consoleErrors: [], pageErrors: [], requestFailures: [], externalRequests: [], overflows: [] };
 await mkdir(proofs, { recursive: true });
 assert.ok(existsSync(path.join(dist, 'index.html')), '请先运行 npm run build');
 let server;
@@ -92,6 +92,101 @@ async function selectCase(page, group, target, variance, side) {
   return result;
 }
 
+async function checkOfflineDisclosures(browser, width) {
+  const context = await browser.newContext({
+    viewport: { width, height: width === 1440 ? 960 : 844 }, reducedMotion: 'reduce',
+    deviceScaleFactor: 1, hasTouch: width < 500, offline: true, serviceWorkers: 'block'
+  });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(7000);
+    page.on('pageerror', e => report.pageErrors.push({ page: stateName(page), message: e.message }));
+    page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push({ page: stateName(page), message: m.text() }); });
+    page.on('request', r => { if (/^https?:/.test(r.url())) report.externalRequests.push(r.url()); });
+    page.on('requestfailed', r => report.requestFailures.push({ page: stateName(page), error: r.failure()?.errorText }));
+    const file = name => pathToFileURL(path.join(dist, name)).href;
+    await page.goto(file('rescue.html'));
+    const group = page.locator('.fold-group').filter({has:page.locator('#decision')});
+    assert.equal(await group.count(), 1, '速查的三个时段应属于一个分组');
+    const ids = await group.locator('details.fold-row').evaluateAll(rows => rows.map(row => row.id));
+    assert.deepEqual(ids, ['distributions','pivots','decision']);
+    for (const row of await group.locator('details[open]').all()) await row.locator('summary').click();
+    await inspect(page,'离线速查 · 三段收起');
+    if (width !== 320) {
+      await group.evaluate(el => el.scrollIntoView({block:'center'}));
+      await snap(page,'rescue-folds');
+    }
+    for (const [id, selector, count] of [
+      ['distributions','tbody tr',12], ['pivots','.formula-grid > div',6]
+    ]) {
+      const section = page.locator('#'+id);
+      const toggle = section.locator(':scope > summary');
+      await toggle.click();
+      assert.equal(await section.locator(selector).count(), count);
+      assert.ok(await section.locator(selector).last().isVisible());
+      await inspect(page,'离线速查 · '+id);
+      await toggle.click();
+    }
+
+    const decision = page.locator('#decision');
+    const trigger = decision.locator(':scope > summary');
+    assert.ok((await trigger.boundingBox()).height >= 44, '分段标题触控区域至少 44px');
+    if (width < 500) await trigger.tap(); else await trigger.click();
+    assert.equal(await trigger.evaluate(el => el.matches(':focus-visible')), false);
+    assert.equal(await decision.evaluate(el => el.open), true);
+    assert.ok(await decision.locator('#pop').isVisible());
+    await trigger.press('Space');
+    assert.equal(await decision.evaluate(el => el.open), false, '减少动态模式须即时关闭');
+    await page.keyboard.press('Tab');
+    assert.equal(await decision.evaluate(el => el.contains(document.activeElement)), false, '关闭后跳过正文控件');
+    await page.keyboard.press('Shift+Tab');
+    assert.ok(await trigger.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
+    await trigger.press('Enter');
+    assert.equal(await decision.evaluate(el => el.open), true);
+    await page.keyboard.press('Tab');
+    assert.ok(await decision.locator('.fold-panel').evaluate(el => el.contains(document.activeElement)));
+    await trigger.press('Space');
+
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const movement = await decision.evaluate(async row => {
+      const trigger = row.querySelector('summary');
+      const panel = row.querySelector('.fold-panel');
+      const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+      trigger.click();
+      const full = panel.scrollHeight;
+      let middle = 0;
+      for (let i = 0; i < 90; i++) {
+        await frame();
+        const h = panel.getBoundingClientRect().height;
+        if (h > full * .20 && h < full - 2) { middle = h; break; }
+        if (h >= full - 2) break;
+      }
+      if (!middle) return {intermediate:false};
+      trigger.click();
+      const continuous = Math.abs(panel.getBoundingClientRect().height-middle) < 2;
+      let descending = false;
+      for (let i = 0; i < 90 && row.open; i++) {
+        await frame();
+        const h = panel.getBoundingClientRect().height;
+        if (h > 1 && h < middle - 1) descending = true;
+      }
+      return {intermediate:true, continuous, descending, closed:!row.open};
+    });
+    assert.deepEqual(movement, {intermediate:true, continuous:true, descending:true, closed:true}, '速查正文展开及途中反向应连续');
+
+    await page.goto(file('rescue.html')+'#decision');
+    assert.equal(await decision.evaluate(el => el.open), true);
+    await selectCase(page,'双总体','均值差','未知但相等','右侧');
+    await inspect(page,'离线直达决策树并选条件');
+    await page.goto(file('chapter-1.html'));
+    const sectionId = await page.locator('.lecture-detail').first().getAttribute('id');
+    await page.goto(file('chapter-1.html')+'#'+sectionId);
+    assert.ok(await page.locator('#'+sectionId).evaluate(el => el.open));
+    await inspect(page,'离线直达章节推导');
+    report.disclosures.push({width, offline:true, pointer:true, keyboard:true, reducedMotion:true, interruptedMotion:true, decisionLink:true, lectureLink:true});
+  } finally { await context.close(); }
+}
+
 async function runRoutes(page, origin, width, sampleQuestion) {
   await page.setViewportSize({ width, height: width === 1440 ? 960 : 844 });
   await page.emulateMedia({ reducedMotion: width === 320 ? 'reduce' : 'no-preference' });
@@ -139,6 +234,7 @@ async function runRoutes(page, origin, width, sampleQuestion) {
       await snap(page, `chapter-${i}`);
     }
     await page.locator('#toggle-all').click();
+    await page.waitForFunction(() => !document.querySelector('.lecture-detail[open]'));
     assert.equal(await page.locator('.lecture-detail[open]').count(), 0);
   }
   for (let i = 1; i <= 4; i++) {
@@ -152,6 +248,11 @@ async function runRoutes(page, origin, width, sampleQuestion) {
     await slider.press('ArrowLeft');
     assert.notEqual(await slider.inputValue(), prev, '方向键调节滑杆');
     await lab.locator('details summary').click();
+    await slider.press('ArrowRight');
+    assert.ok(await lab.locator('details[data-explanation]').evaluate(el => el.open), '改变参数后应保留已展开的推导');
+    const explanation = lab.locator('details[data-explanation] .fold-panel');
+    await explanation.waitFor({state:'visible'});
+    assert.ok(await explanation.locator('.katex').count() > 0);
     await inspect(page, '鼠标拖动、键盘与完整推导');
     action(`${width}px：实验 ${i} 真实拖动改变 SVG，方向键改变参数。`);
     if (width === 1440 || (width === 390 && [2, 3].includes(i)) || (width === 320 && i === 4)) {
@@ -160,7 +261,7 @@ async function runRoutes(page, origin, width, sampleQuestion) {
       await snap(page, `lab-${i}`);
     }
   }
-  await visit(page, origin, 'rescue.html');
+  await visit(page, origin, 'rescue.html#decision');
   assert.equal(await page.locator('#pivots .formula-grid > div').count(), 6);
   let result = await selectCase(page, '双总体', '均值差', '未知但相等', '右侧');
   assert.match(await result.innerText(), /合并方差/);
@@ -285,7 +386,10 @@ try {
   page.on('pageerror', e => report.pageErrors.push({ page: stateName(page), message: e.message }));
   page.on('console', m => { if (m.type() === 'error') report.consoleErrors.push({ page: stateName(page), message: m.text() }); });
   page.on('response', res => { if (res.status() >= 400) report.requestFailures.push({ url: res.url(), status: res.status() }); });
-  for (const width of [1440, 390, 320]) await runRoutes(page, origin, width, graded[0]);
+  for (const width of [1440, 390, 320]) {
+    await runRoutes(page, origin, width, graded[0]);
+    await checkOfflineDisclosures(browser,width);
+  }
   await page.setViewportSize({ width: 1440, height: 960 });
   const recordIds = await studyRecords(page, origin, graded, questions.find(q => !q.numeric && !q.choices));
   report.recordIds = recordIds;

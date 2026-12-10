@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "timestamp": "2026-12-10T03:57:30.077Z",
+  "timestamp": "2026-12-10T08:58:36.617Z",
   "states": [
     {
       "page": "index.html",
@@ -128,6 +128,31 @@
       "state": "直接查看完整解析"
     },
     {
+      "page": "rescue.html",
+      "width": 1440,
+      "state": "离线速查 · 三段收起"
+    },
+    {
+      "page": "rescue.html",
+      "width": 1440,
+      "state": "离线速查 · distributions"
+    },
+    {
+      "page": "rescue.html",
+      "width": 1440,
+      "state": "离线速查 · pivots"
+    },
+    {
+      "page": "rescue.html",
+      "width": 1440,
+      "state": "离线直达决策树并选条件"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 1440,
+      "state": "离线直达章节推导"
+    },
+    {
       "page": "index.html",
       "width": 390,
       "state": "首页"
@@ -253,6 +278,31 @@
       "state": "直接查看完整解析"
     },
     {
+      "page": "rescue.html",
+      "width": 390,
+      "state": "离线速查 · 三段收起"
+    },
+    {
+      "page": "rescue.html",
+      "width": 390,
+      "state": "离线速查 · distributions"
+    },
+    {
+      "page": "rescue.html",
+      "width": 390,
+      "state": "离线速查 · pivots"
+    },
+    {
+      "page": "rescue.html",
+      "width": 390,
+      "state": "离线直达决策树并选条件"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 390,
+      "state": "离线直达章节推导"
+    },
+    {
       "page": "index.html",
       "width": 320,
       "state": "首页"
@@ -376,6 +426,31 @@
       "page": "q-P42.html",
       "width": 320,
       "state": "直接查看完整解析"
+    },
+    {
+      "page": "rescue.html",
+      "width": 320,
+      "state": "离线速查 · 三段收起"
+    },
+    {
+      "page": "rescue.html",
+      "width": 320,
+      "state": "离线速查 · distributions"
+    },
+    {
+      "page": "rescue.html",
+      "width": 320,
+      "state": "离线速查 · pivots"
+    },
+    {
+      "page": "rescue.html",
+      "width": 320,
+      "state": "离线直达决策树并选条件"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 320,
+      "state": "离线直达章节推导"
     },
     {
       "page": "q-P42.html",
@@ -1210,16 +1285,50 @@
     "1440-decision.png",
     "1440-practice.png",
     "1440-answer.png",
+    "1440-rescue-folds.png",
     "390-home.png",
     "390-chapter-6.png",
     "390-lab-2.png",
     "390-lab-3.png",
     "390-decision.png",
     "390-practice.png",
+    "390-rescue-folds.png",
     "320-home.png",
     "320-chapter-6.png",
     "320-lab-4.png",
     "320-answer.png"
+  ],
+  "disclosures": [
+    {
+      "width": 1440,
+      "offline": true,
+      "pointer": true,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "decisionLink": true,
+      "lectureLink": true
+    },
+    {
+      "width": 390,
+      "offline": true,
+      "pointer": true,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "decisionLink": true,
+      "lectureLink": true
+    },
+    {
+      "width": 320,
+      "offline": true,
+      "pointer": true,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "decisionLink": true,
+      "lectureLink": true
+    }
   ],
   "consoleErrors": [],
   "pageErrors": [],

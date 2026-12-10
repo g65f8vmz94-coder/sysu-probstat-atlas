@@ -270,7 +270,7 @@ function inspectCourse() {
     for (const text of [p.question,...p.hints,...p.solution,p.answer]) checkFormulaCoverage(text,math,file);
     checked('coverage',file+' · 缺少题面或解析',!!$('.question-stem').text().trim() && !!$('#solution').text().trim());
     checkRichText(p.question,$('.question-stem'),file+' 题面');
-    p.hints.forEach((text,i)=>checkRichText(text,$('[data-reveal="hint'+(i+1)+'"] > p'),file+' 提示 '+(i+1)));
+    p.hints.forEach((text,i)=>checkRichText(text,$('[data-reveal="hint'+(i+1)+'"] > .fold-panel > .fold-body > p'),file+' 提示 '+(i+1)));
     const steps=$('.solution-step > div');
     checked('contentMapped',file+' · 解析步骤数',steps.length===p.solution.length);
     p.solution.forEach((text,i)=>checkRichText(text,steps.eq(i),file+' 解析 '+(i+1)));

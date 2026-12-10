@@ -34,9 +34,9 @@ function figure(title, items, svg, note) {
 function metrics(items) {
   return `<dl class="lab-readout">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 }
-function explanation(text, tex, steps, name = '展开推导与适用条件') {
-  return `<div class="lab-reading"><p>${text}</p><details data-explanation><summary>${name}</summary>
-    ${equation(tex)}${steps.map(s => s.startsWith('<div class="lab-equation"') ? s : `<p>${s}</p>`).join('')}</details></div>`;
+function labView(graphics, task, tex, steps) {
+  const derivation = equation(tex) + steps.map(s => s.startsWith('<div class="lab-equation"') ? s : `<p>${s}</p>`).join('');
+  return {graphics, task, derivation};
 }
 function evenly(lo, hi, count) {
   return Array.from({ length: count + 1 }, (_, i) => lo + (hi - lo) * i / count);
@@ -149,9 +149,9 @@ function shapeView(s, width) {
   const items = [['', title]];
   if (discrete && s.approx) items.push(['orange', '连续性修正近似']);
   const task = bin ? '固定试验次数，把成功概率向 0.5 移动，观察柱形左右两侧的变化。' : discrete ? '增大平均次数 λ，观察偏斜的柱形与正态近似之间的距离。' : exp ? '提高速率 λ，观察等待时间的期望和分布形态。' : '先只改均值，再只改标准差，比较曲线中心和宽度。';
-  return figure(cdf ? '累积分布函数' : discrete ? '概率质量函数' : '概率密度函数', items, chart, note) +
-    metrics([['均值 E(X)', fmt(mean)], ['方差 Var(X)', fmt(variance)], ['标准差', fmt(sd)]]) +
-    explanation(task, tex, steps);
+  return labView(figure(cdf ? '累积分布函数' : discrete ? '概率质量函数' : '概率密度函数', items, chart, note) +
+    metrics([['均值 E(X)', fmt(mean)], ['方差 Var(X)', fmt(variance)], ['标准差', fmt(sd)]]),
+    task, tex, steps);
 }
 
 const samplingFamilies = [['chi', 'χ² 分布'], ['t', 'Student t 分布'], ['f', 'F 分布']];
@@ -200,8 +200,8 @@ function samplingView(s, width) {
   const conditions = isT ? 'Z 服从标准正态，U 服从自由度为 ν 的卡方分布，且二者独立。增大 ν，t 密度逐渐接近标准正态。' :
     isF ? 'U、V 是相互独立的卡方变量，自由度分别为 ν₁、ν₂。分子、分母分别除以自己的自由度后取比。' :
     'Z₁ 至 Zν 为相互独立的标准正态变量。它们的平方和始终非负。';
-  return figure('临界值与拒绝域', legendItems, g.svg(drawing), `拒绝条件为 ${limitText}。阴影随尾部延伸至分布边界，绘图区显示有限横轴。`) + metrics(readouts) +
-    explanation(`当前检验将 ${pct(leftProb)} 的概率分在左尾，${pct(rightProb)} 分在右尾。试着保持 α 不变，切换单双侧检验。`,
+  return labView(figure('临界值与拒绝域', legendItems, g.svg(drawing), `拒绝条件为 ${limitText}。阴影随尾部延伸至分布边界，绘图区显示有限横轴。`) + metrics(readouts),
+    `当前检验将 ${pct(leftProb)} 的概率分在左尾，${pct(rightProb)} 分在右尾。试着保持 α 不变，切换单双侧检验。`,
       tex, [conditions, '这里的 qₚ 按左侧累积概率定义，P(X ≤ qₚ) = p。使用上侧分位数表时，右侧尾面积为 1−p。', ...(s.normal ? ['灰色点线给出同一横轴上的 N(0,1) 密度，拒绝域始终使用当前抽样分布计算。'] : [])]);
 }
 
@@ -251,12 +251,12 @@ function estimateView(s, width) {
     intervals += ci.path([[i + 1, v.max], [i + 1, v.upper]], color, v.covered ? '' : '2 2', i === s.shown - 1 ? 2.8 : 1.6);
     intervals += [v.max, v.upper].map(y => `<line x1="${x - half}" x2="${x + half}" y1="${ci.Y(y)}" y2="${ci.Y(y)}" stroke="${color}" stroke-width="1.4"/>`).join('');
   });
-  return figure(`第 ${s.shown} 组 · 相对似然`, [['', '相对似然'], ['orange', '矩估计']], g.svg(body),
+  return labView(figure(`第 ${s.shown} 组 · 相对似然`, [['', '相对似然'], ['orange', '矩估计']], g.svg(body),
     `实心点标出最大似然位置 M = ${fmt(max)}。取候选上界小于 M 时，样本中至少一项超出它的支持范围。`) +
     metrics([['矩估计 2x̄', fmt(moment)], ['最大似然估计 M', fmt(max)], ['样本量 n', s.n]]) +
     figure('重复抽样的置信区间', [['', '覆盖'], ['orange', '未覆盖'], ['muted', '真值 θ']], ci.svg(intervals),
-      `${s.shown} 组中有 ${covered} 组覆盖 θ = ${fmt(s.theta)}，当前覆盖率 ${pct(covered / s.shown)}；名义置信水平 ${pct(1 - s.alpha)}。`) +
-    explanation(`每组从均匀总体 U[0, θ] 独立抽取 ${s.n} 个数。拖动观察组号可以逐组复看；当前随机种子为 ${s.seed}。`,
+      `${s.shown} 组中有 ${covered} 组覆盖 θ = ${fmt(s.theta)}，当前覆盖率 ${pct(covered / s.shown)}；名义置信水平 ${pct(1 - s.alpha)}。`),
+    `每组从均匀总体 U[0, θ] 独立抽取 ${s.n} 个数。拖动观察组号可以逐组复看；当前随机种子为 ${s.seed}。`,
       r`\hat\theta_{\mathrm{MM}}=2\bar X,\qquad \hat\theta_{\mathrm{ML}}=M=\max_i X_i`,
       ['总体均值为 θ/2，用样本均值替换便得到矩估计。以闭区间支持定义密度：当候选 θ ≥ M 时，似然为 θ⁻ⁿ，随 θ 增大而减小；最大值在 M 处取得。纵轴以 L(M) 为单位。',
         equation(r`P_\theta(M\le m)=(m/\theta)^n,\quad 0\le m\le\theta`),
@@ -290,10 +290,10 @@ function powerView(s, width) {
     g.line(nullPDF, lo, hi, ink, '', 340) + g.line(altPDF, lo, hi, orange, '6 4', 340) +
     g.marker(cutoff, '#40564a', '3 3');
   const powerDisplay = power === 1 && beta > 0 ? '≈ 1' : prob(power);
-  return figure('两种均值下的抽样分布', [['', 'H₀ · 均值 0'], ['orange', `H₁ · 均值 ${fmt(s.delta)}`]], g.svg(body),
+  return labView(figure('两种均值下的抽样分布', [['', 'H₀ · 均值 0'], ['orange', `H₁ · 均值 ${fmt(s.delta)}`]], g.svg(body),
     `虚竖线为临界均值 ${fmt(cutoff)}。线右的绿色面积为 α，线左的橙色面积为 β。横轴刻度保持固定。`) +
-    metrics([['第一类错误 α', prob(s.alpha)], ['第二类错误 β', prob(beta)], ['检验功效 1−β', powerDisplay], ['均值标准误', fmt(se)]]) +
-    explanation('已知总体标准差为 1，样本独立且来自正态总体。保持显著性水平和均值差不变，增大样本量，观察两个抽样分布的重叠如何改变。',
+    metrics([['第一类错误 α', prob(s.alpha)], ['第二类错误 β', prob(beta)], ['检验功效 1−β', powerDisplay], ['均值标准误', fmt(se)]]),
+    '已知总体标准差为 1，样本独立且来自正态总体。保持显著性水平和均值差不变，增大样本量，观察两个抽样分布的重叠如何改变。',
       r`c=\mu_0+z_{1-\alpha}\frac{\sigma}{\sqrt n},\qquad \text{reject }H_0\ \Longleftrightarrow\ \bar X\ge c`,
       ['H₀ 设 μ₀ = 0，备择方向为 μ > 0。滑杆选定一个具体 μ₁ 来计算该备择值处的功效。以 H₀ 的分布确定临界值 c，使右尾面积等于 α。',
         equation(r`\beta(\mu_1)=P_{\mu_1}(\bar X<c)=\Phi\!\left(\frac{c-\mu_1}{\sigma/\sqrt n}\right)`),
@@ -314,19 +314,29 @@ export function mountLab(container, id) {
   const root = document.createElement('section');
   root.className = 'ps-lab';
   root.dataset.probLab = id;
-  root.innerHTML = '<div class="lab-grid"><div class="lab-stage"></div><div class="lab-controls" role="group" aria-label="实验参数"></div></div>';
+  root.innerHTML = `<div class="lab-grid"><div class="lab-stage"><div class="lab-graphics"></div>
+    <div class="lab-reading"><p class="lab-task"></p><div class="fold-group">
+      <details class="fold-row" data-explanation><summary class="fold-summary"><span class="fold-label">展开推导与适用条件</span></summary>
+        <div class="fold-panel"><div class="fold-body"></div></div></details>
+    </div></div></div><div class="lab-controls" role="group" aria-label="实验参数"></div></div>`;
   container.replaceChildren(root);
   const stage = root.querySelector('.lab-stage'), controls = root.querySelector('.lab-controls');
-  let lastWidth;
+  const graphics = stage.querySelector('.lab-graphics'), task = stage.querySelector('.lab-task');
+  const body = stage.querySelector('.fold-body');
+  let lastWidth, previousDerivation;
   function renderControls() {
     controls.innerHTML = '<h3>实验参数</h3>' + lab.controls(state);
   }
   function draw() {
-    const open = stage.querySelector('details[data-explanation]')?.open;
     const innerPadding = window.matchMedia('(max-width: 740px)').matches ? 12 : 46;
     lastWidth = stage.clientWidth;
-    stage.innerHTML = lab.view(state, lastWidth - innerPadding);
-    if (open) stage.querySelector('details[data-explanation]').open = true;
+    const view = lab.view(state, lastWidth - innerPadding);
+    graphics.innerHTML = view.graphics;
+    task.textContent = view.task;
+    if (view.derivation !== previousDerivation) {
+      body.innerHTML = view.derivation;
+      previousDerivation = view.derivation;
+    }
   }
   controls.addEventListener('input', event => {
     const el = event.target;
