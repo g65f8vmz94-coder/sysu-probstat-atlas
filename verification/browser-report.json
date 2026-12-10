@@ -1,0 +1,1234 @@
+{
+  "passed": true,
+  "timestamp": "2026-12-10T03:57:30.077Z",
+  "states": [
+    {
+      "page": "index.html",
+      "width": 1440,
+      "state": "首页"
+    },
+    {
+      "page": "map.html",
+      "width": 1440,
+      "state": "知识图谱"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 1440,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 1440,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "lab-1.html",
+      "width": 1440,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-2.html",
+      "width": 1440,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-3.html",
+      "width": 1440,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-4.html",
+      "width": 1440,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "rescue.html",
+      "width": 1440,
+      "state": "动态决策树"
+    },
+    {
+      "page": "practice.html",
+      "width": 1440,
+      "state": "真题库"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 1440,
+      "state": "直接查看完整解析"
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "state": "首页"
+    },
+    {
+      "page": "map.html",
+      "width": 390,
+      "state": "知识图谱"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 390,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 390,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "lab-1.html",
+      "width": 390,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-2.html",
+      "width": 390,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-3.html",
+      "width": 390,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-4.html",
+      "width": 390,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "rescue.html",
+      "width": 390,
+      "state": "动态决策树"
+    },
+    {
+      "page": "practice.html",
+      "width": 390,
+      "state": "真题库"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 390,
+      "state": "直接查看完整解析"
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "state": "首页"
+    },
+    {
+      "page": "map.html",
+      "width": 320,
+      "state": "知识图谱"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-1.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-2.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-3.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-4.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-5.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-6.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-7.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 320,
+      "state": "章节"
+    },
+    {
+      "page": "chapter-8.html",
+      "width": 320,
+      "state": "全部推导展开"
+    },
+    {
+      "page": "lab-1.html",
+      "width": 320,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-2.html",
+      "width": 320,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-3.html",
+      "width": 320,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "lab-4.html",
+      "width": 320,
+      "state": "鼠标拖动、键盘与完整推导"
+    },
+    {
+      "page": "rescue.html",
+      "width": 320,
+      "state": "动态决策树"
+    },
+    {
+      "page": "practice.html",
+      "width": 320,
+      "state": "真题库"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 320,
+      "state": "直接查看完整解析"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 1440,
+      "state": "错后刷新并订正"
+    },
+    {
+      "page": "q-P37.html",
+      "width": 1440,
+      "state": "使用提示后答对并刷新"
+    },
+    {
+      "page": "q-P38.html",
+      "width": 1440,
+      "state": "看过答案后首次答对"
+    },
+    {
+      "page": "q-P10.html",
+      "width": 1440,
+      "state": "分项数值题 · 分数输入与逐项订正"
+    },
+    {
+      "page": "q-P01.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P02.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P03.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P04.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P05.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P06.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P07.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P08.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P09.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P10.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P11.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P12.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P13.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P14.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P15.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P16.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P17.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P18.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P19.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P20.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P21.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P22.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P23.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P24.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P25.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P26.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P27.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P28.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P29.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P30.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P31.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P32.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P33.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P34.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P35.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P36.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P37.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P38.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P39.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P40.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P41.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P43.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S01.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S02.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S03.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S04.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S05.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S06.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S07.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S08.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S09.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S10.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S11.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S12.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S13.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S14.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S15.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S16.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S17.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S18.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S19.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S20.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S21.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S22.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S23.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S24.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S25.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S26.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S27.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S28.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S29.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S30.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S31.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S32.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S33.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S34.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S35.html",
+      "width": 1440,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P01.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P02.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P03.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P04.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P05.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P06.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P07.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P08.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P09.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P10.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P11.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P12.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P13.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P14.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P15.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P16.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P17.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P18.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P19.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P20.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P21.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P22.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P23.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P24.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P25.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P26.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P27.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P28.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P29.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P30.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P31.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P32.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P33.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P34.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P35.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P36.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P37.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P38.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P39.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P40.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P41.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P42.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-P43.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S01.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S02.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S03.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S04.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S05.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S06.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S07.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S08.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S09.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S10.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S11.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S12.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S13.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S14.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S15.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S16.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S17.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S18.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S19.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S20.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S21.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S22.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S23.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S24.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S25.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S26.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S27.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S28.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S29.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S30.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S31.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S32.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S33.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S34.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    },
+    {
+      "page": "q-S35.html",
+      "width": 320,
+      "state": "全题逐页 · 展开解析"
+    }
+  ],
+  "actions": [
+    "1440px：从地图进入章节，浏览器后退与前进均定位正确。",
+    "1440px：实验 1 真实拖动改变 SVG，方向键改变参数。",
+    "1440px：实验 2 真实拖动改变 SVG，方向键改变参数。",
+    "1440px：实验 3 真实拖动改变 SVG，方向键改变参数。",
+    "1440px：实验 4 真实拖动改变 SVG，方向键改变参数。",
+    "1440px：题库按章节、题型、难度联合筛选并复位。",
+    "390px：从地图进入章节，浏览器后退与前进均定位正确。",
+    "390px：实验 1 真实拖动改变 SVG，方向键改变参数。",
+    "390px：实验 2 真实拖动改变 SVG，方向键改变参数。",
+    "390px：实验 3 真实拖动改变 SVG，方向键改变参数。",
+    "390px：实验 4 真实拖动改变 SVG，方向键改变参数。",
+    "390px：题库按章节、题型、难度联合筛选并复位。",
+    "320px：从地图进入章节，浏览器后退与前进均定位正确。",
+    "320px：实验 1 真实拖动改变 SVG，方向键改变参数。",
+    "320px：实验 2 真实拖动改变 SVG，方向键改变参数。",
+    "320px：实验 3 真实拖动改变 SVG，方向键改变参数。",
+    "320px：实验 4 真实拖动改变 SVG，方向键改变参数。",
+    "320px：题库按章节、题型、难度联合筛选并复位。",
+    "验证首次独立答错后订正、提示后首次答对、直接看解析后首次答对、纸笔自评草稿、刷新后的错题本及手动掌握度。"
+  ],
+  "screenshots": [
+    "1440-home.png",
+    "1440-map.png",
+    "1440-chapter-1.png",
+    "1440-lab-1.png",
+    "1440-lab-2.png",
+    "1440-lab-3.png",
+    "1440-lab-4.png",
+    "1440-decision.png",
+    "1440-practice.png",
+    "1440-answer.png",
+    "390-home.png",
+    "390-chapter-6.png",
+    "390-lab-2.png",
+    "390-lab-3.png",
+    "390-decision.png",
+    "390-practice.png",
+    "320-home.png",
+    "320-chapter-6.png",
+    "320-lab-4.png",
+    "320-answer.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "externalRequests": [],
+  "overflows": [],
+  "recordIds": [
+    "P42",
+    "P37",
+    "P38"
+  ]
+}

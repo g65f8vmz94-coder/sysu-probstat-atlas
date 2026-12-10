@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "timestamp": "2026-12-10T04:02:14.132Z",
+  "pages": 94,
+  "chapters": 8,
+  "problems": 78,
+  "lectureSections": 152,
+  "experiments": 4,
+  "sourceFormulaOccurrences": 4002,
+  "renderedFormulaOccurrences": 4107,
+  "distinctFormulaeParsed": 2721,
+  "htmlLinksAndResources": 1847,
+  "cssResources": 60,
+  "searchEntries": 245,
+  "pdfPageLinks": 69,
+  "errors": [],
+  "checks": {
+    "dom": {
+      "assertions": 1507,
+      "failures": 0
+    },
+    "katex": {
+      "assertions": 8109,
+      "failures": 0
+    },
+    "publishedCopy": {
+      "assertions": 11805,
+      "failures": 0
+    },
+    "renderedMarkup": {
+      "assertions": 11805,
+      "failures": 0
+    },
+    "localLinks": {
+      "assertions": 2152,
+      "failures": 0
+    },
+    "anchors": {
+      "assertions": 314,
+      "failures": 0
+    },
+    "pdfPages": {
+      "assertions": 138,
+      "failures": 0
+    },
+    "sourceCopy": {
+      "assertions": 2208,
+      "failures": 0
+    },
+    "delimiters": {
+      "assertions": 10022,
+      "failures": 0
+    },
+    "coverage": {
+      "assertions": 327,
+      "failures": 0
+    },
+    "contentMapped": {
+      "assertions": 4437,
+      "failures": 0
+    },
+    "sourceLocator": {
+      "assertions": 73,
+      "failures": 0
+    },
+    "searchIndex": {
+      "assertions": 487,
+      "failures": 0
+    }
+  }
+}

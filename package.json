@@ -1,0 +1,20 @@
+{
+  "name": "probstat-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-site.mjs",
+    "start": "python3 scripts/serve.py",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.25.12",
+    "jstat": "^1.9.6",
+    "katex": "^0.16.27",
+    "markdown-it": "^14.3.3",
+    "playwright": "1.60"
+  }
+}
